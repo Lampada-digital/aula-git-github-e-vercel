@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Academy | Git Completo — Do Ambiente ao Deploy Profissional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #0f1520;
+            --bg-tertiary: #141c2b;
+            --bg-card: #0d1220;
+            --cyan-primary: #00d4ff;
+            --cyan-secondary: #00b8d9;
+            --cyan-glow: rgba(0, 212, 255, 0.3);
+            --cyan-dim: rgba(0, 212, 255, 0.1);
+            --text-primary: #e0f7ff;
+            --text-secondary: #8ab4c7;
+            --text-muted: #4a6a7a;
+            --border-color: rgba(0, 212, 255, 0.15);
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --danger: #ff4466;
+            --purple: #b088ff;
+            --pink: #ff6b9d;
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+            --font-mono: 'Share Tech Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 18px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.03) 0%, transparent 50%);
+            pointer-events: none; z-index: 0;
+        }
+
+        .grid-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 212, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 212, 255, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px; pointer-events: none; z-index: 0;
+        }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(10, 14, 23, 0.95); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color); padding: 0 2rem;
+        }
+
+        .nav-container {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between; height: 70px;
+        }
+
+        .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon {
+            width: 40px; height: 40px; border: 2px solid var(--cyan-primary); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display); font-weight: 900; font-size: 20px; color: var(--cyan-primary);
+            text-shadow: 0 0 10px var(--cyan-glow); box-shadow: 0 0 15px var(--cyan-glow);
+        }
+        .logo-text {
+            font-family: var(--font-display); font-size: 14px; font-weight: 700;
+            color: var(--cyan-primary); letter-spacing: 2px; text-transform: uppercase;
+        }
+
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+        .nav-links a {
+            color: var(--text-secondary); text-decoration: none; font-weight: 600;
+            font-size: 14px; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--cyan-primary); }
+
+        .hero {
+            position: relative; min-height: 100vh; display: flex; align-items: center;
+            justify-content: center; text-align: center; padding: 120px 2rem 80px; z-index: 1;
+        }
+        .hero-content { max-width: 1000px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--cyan-dim); border: 1px solid var(--border-color);
+            padding: 8px 20px; border-radius: 50px; font-family: var(--font-mono);
+            font-size: 14px; color: var(--cyan-primary); margin-bottom: 2rem; letter-spacing: 2px;
+        }
+        .hero-badge .dot {
+            width: 8px; height: 8px; background: var(--cyan-primary); border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--cyan-glow); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 10px transparent; }
+        }
+        .hero-logo-large {
+            width: 120px; height: 120px;
+            border: 3px solid var(--cyan-primary); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 2rem;
+            font-family: var(--font-display); font-weight: 900; font-size: 60px; color: var(--cyan-primary);
+            text-shadow: 0 0 20px var(--cyan-glow); box-shadow: 0 0 40px var(--cyan-glow);
+            position: relative;
+        }
+        .hero-logo-large::before {
+            content: ''; position: absolute; inset: -10px;
+            border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .hero h1 {
+            font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900; line-height: 1.2; margin-bottom: 1.5rem; letter-spacing: 2px; text-transform: uppercase;
+        }
+        .hero h1 .highlight { color: var(--cyan-primary); text-shadow: 0 0 30px var(--cyan-glow); }
+        .hero-subtitle {
+            font-size: 1.3rem; color: var(--text-secondary); margin-bottom: 2.5rem;
+            max-width: 700px; margin-left: auto; margin-right: auto;
+        }
+        .hero-stats {
+            display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-bottom: 3rem;
+        }
+        .stat-item { text-align: center; }
+        .stat-value {
+            font-family: var(--font-display); font-size: 2rem; font-weight: 900;
+            color: var(--cyan-primary); text-shadow: 0 0 10px var(--cyan-glow);
+        }
+        .stat-label {
+            font-family: var(--font-body); font-size: 14px; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 2px; margin-top: 4px;
+        }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--cyan-primary); color: var(--bg-primary); border: none;
+            padding: 14px 32px; font-family: var(--font-display); font-size: 14px; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary:hover { box-shadow: 0 0 30px var(--cyan-glow); transform: translateY(-2px); }
+        .btn-secondary {
+            background: transparent; color: var(--cyan-primary); border: 1px solid var(--cyan-primary);
+            padding: 14px 32px; font-family: var(--font-display); font-size: 14px; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-secondary:hover { background: var(--cyan-dim); box-shadow: 0 0 20px var(--cyan-glow); }
+
+        section { position: relative; z-index: 1; padding: 100px 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-tag {
+            font-family: var(--font-mono); font-size: 14px; color: var(--cyan-primary);
+            letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; display: block;
+        }
+        .section-title {
+            font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .section-title .highlight { color: var(--cyan-primary); text-shadow: 0 0 20px var(--cyan-glow); }
+        .section-desc { font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto; }
+
+        /* FLOW DIAGRAM */
+        .flow-diagram {
+            display: flex; justify-content: center; align-items: center; gap: 1rem;
+            flex-wrap: wrap; margin: 3rem 0; padding: 2rem;
+            background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px;
+        }
+        .flow-step {
+            text-align: center; padding: 1.5rem; min-width: 180px;
+            background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 8px;
+        }
+        .flow-step .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .flow-step h4 { font-family: var(--font-display); font-size: 1rem; color: var(--cyan-primary); margin-bottom: 0.3rem; }
+        .flow-step p { font-size: 13px; color: var(--text-muted); margin: 0; }
+        .flow-arrow { color: var(--cyan-primary); font-size: 1.5rem; font-family: var(--font-mono); }
+
+        /* GLOSSARY CARDS */
+        .glossary-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;
+        }
+        .glossary-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s ease;
+        }
+        .glossary-card:hover {
+            border-color: var(--cyan-primary); box-shadow: 0 0 30px var(--cyan-dim); transform: translateY(-5px);
+        }
+        .glossary-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--cyan-primary), transparent); opacity: 0; transition: opacity 0.3s;
+        }
+        .glossary-card:hover::before { opacity: 1; }
+        .term-title {
+            font-family: var(--font-mono); font-size: 1.4rem; color: var(--cyan-primary);
+            margin-bottom: 0.5rem; display: flex; align-items: center; gap: 10px;
+        }
+        .term-title code { background: var(--cyan-dim); padding: 2px 8px; border-radius: 4px; }
+        .term-meaning {
+            font-family: var(--font-display); font-size: 0.85rem; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;
+        }
+        .glossary-card p { color: var(--text-secondary); font-size: 15px; }
+        .glossary-card strong { color: var(--text-primary); }
+
+        /* STEP CONTENT */
+        .step-section { background: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .step-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 3rem; }
+        .step-number {
+            width: 80px; height: 80px; border: 3px solid var(--cyan-primary); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display); font-weight: 900; font-size: 36px; color: var(--cyan-primary);
+            box-shadow: 0 0 30px var(--cyan-dim); flex-shrink: 0;
+        }
+        .step-title-group h2 {
+            font-family: var(--font-display); font-size: 2rem; font-weight: 800;
+            letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem;
+        }
+        .step-title-group h2 .highlight { color: var(--cyan-primary); }
+        .step-title-group p { color: var(--text-secondary); font-size: 1.1rem; }
+        
+        .step-content {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            padding: 2.5rem; margin-bottom: 2rem;
+        }
+        .step-content h3 {
+            font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+            margin-bottom: 1rem; color: var(--cyan-primary); letter-spacing: 1px;
+        }
+        .step-content h4 {
+            font-family: var(--font-body); font-size: 1.1rem; font-weight: 700;
+            margin: 1.5rem 0 0.8rem; color: var(--text-primary);
+        }
+        .step-content p { color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .step-content ul { list-style: none; margin-bottom: 1.5rem; }
+        .step-content ul li {
+            padding: 8px 0; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 12px;
+        }
+        .step-content ul li::before { content: '▸'; color: var(--cyan-primary); font-weight: bold; flex-shrink: 0; }
+        .step-content ol { list-style: none; counter-reset: item; margin-bottom: 1.5rem; }
+        .step-content ol li {
+            padding: 8px 0 8px 40px; color: var(--text-secondary); position: relative;
+        }
+        .step-content ol li::before {
+            content: counter(item); counter-increment: item;
+            position: absolute; left: 0; top: 8px;
+            width: 28px; height: 28px; background: var(--cyan-dim);
+            border: 1px solid var(--cyan-primary); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-display); font-size: 14px; color: var(--cyan-primary);
+        }
+        .step-content code {
+            font-family: var(--font-mono); color: var(--cyan-primary); background: var(--bg-tertiary);
+            padding: 2px 8px; border-radius: 4px; font-size: 15px;
+        }
+
+        /* OS TABS */
+        .os-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .os-tab {
+            padding: 8px 16px; background: var(--bg-tertiary); border: 1px solid var(--border-color);
+            color: var(--text-secondary); font-family: var(--font-mono); font-size: 13px;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .os-tab.active { background: var(--cyan-dim); border-color: var(--cyan-primary); color: var(--cyan-primary); }
+        .os-content { display: none; }
+        .os-content.active { display: block; }
+
+        /* CODE BLOCKS */
+        .code-section {
+            background: var(--bg-tertiary); border: 1px solid var(--border-color);
+            border-radius: 8px; overflow: hidden; margin: 2rem 0;
+        }
+        .code-header {
+            background: var(--bg-secondary); padding: 12px 20px;
+            display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color);
+        }
+        .code-dots { display: flex; gap: 8px; }
+        .code-dots span { width: 12px; height: 12px; border-radius: 50%; }
+        .code-dots span:nth-child(1) { background: #ff5f56; }
+        .code-dots span:nth-child(2) { background: #ffbd2e; }
+        .code-dots span:nth-child(3) { background: #27ca40; }
+        .code-title { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); }
+        .code-copy {
+            background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary);
+            padding: 4px 12px; font-family: var(--font-mono); font-size: 12px; cursor: pointer; transition: all 0.3s ease;
+        }
+        .code-copy:hover { border-color: var(--cyan-primary); color: var(--cyan-primary); }
+        .code-body { padding: 1.5rem 2rem; overflow-x: auto; }
+        .code-body pre { font-family: var(--font-mono); font-size: 15px; line-height: 1.8; color: var(--text-primary); white-space: pre-wrap; }
+        .code-body .comment { color: var(--text-muted); }
+        .code-body .command { color: var(--cyan-primary); }
+        .code-body .string { color: var(--success); }
+        .code-body .flag { color: var(--warning); }
+        .code-body .type-feat { color: var(--success); font-weight: bold; }
+        .code-body .type-chore { color: var(--purple); font-weight: bold; }
+        .code-body .type-style { color: var(--warning); font-weight: bold; }
+        .code-body .type-fix { color: var(--danger); font-weight: bold; }
+        .code-body .type-docs { color: var(--cyan-secondary); font-weight: bold; }
+        .code-body .type-refactor { color: var(--pink); font-weight: bold; }
+
+        /* INFO BOXES */
+        .info-box {
+            background: var(--cyan-dim); border-left: 4px solid var(--cyan-primary); padding: 1.5rem; margin: 1.5rem 0;
+        }
+        .info-box h4 { font-family: var(--font-display); font-size: 1rem; color: var(--cyan-primary); margin-bottom: 0.5rem; }
+        .info-box p { color: var(--text-secondary); font-size: 15px; margin: 0; }
+
+        .warning-box {
+            background: rgba(255, 170, 0, 0.1); border-left: 4px solid var(--warning); padding: 1.5rem; margin: 1.5rem 0;
+        }
+        .warning-box h4 { font-family: var(--font-display); font-size: 1rem; color: var(--warning); margin-bottom: 0.5rem; }
+        .warning-box p { color: var(--text-secondary); font-size: 15px; margin: 0; }
+
+        .success-box {
+            background: rgba(0, 255, 136, 0.05); border-left: 4px solid var(--success); padding: 1.5rem; margin: 1.5rem 0;
+        }
+        .success-box h4 { font-family: var(--font-display); font-size: 1rem; color: var(--success); margin-bottom: 0.5rem; }
+        .success-box p { color: var(--text-secondary); font-size: 15px; margin: 0; }
+
+        .danger-box {
+            background: rgba(255, 68, 102, 0.08); border-left: 4px solid var(--danger); padding: 1.5rem; margin: 1.5rem 0;
+        }
+        .danger-box h4 { font-family: var(--font-display); font-size: 1rem; color: var(--danger); margin-bottom: 0.5rem; }
+        .danger-box p { color: var(--text-secondary); font-size: 15px; margin: 0; }
+
+        /* CONVENTIONAL COMMITS BADGES */
+        .commit-badges { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0; }
+        .commit-badge {
+            padding: 1rem 1.5rem; background: var(--bg-tertiary); border-radius: 8px;
+            border: 1px solid var(--border-color); flex: 1; min-width: 200px;
+        }
+        .commit-badge h4 { font-family: var(--font-mono); font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .commit-badge.feat h4 { color: var(--success); }
+        .commit-badge.chore h4 { color: var(--purple); }
+        .commit-badge.style h4 { color: var(--warning); }
+        .commit-badge.fix h4 { color: var(--danger); }
+        .commit-badge.docs h4 { color: var(--cyan-secondary); }
+        .commit-badge.refactor h4 { color: var(--pink); }
+        .commit-badge p { font-size: 14px; color: var(--text-secondary); margin: 0; }
+
+        /* TERMINAL SIMULATOR */
+        .terminal-simulator {
+            background: #000; border: 2px solid var(--cyan-primary); border-radius: 8px;
+            padding: 1.5rem; margin: 1.5rem 0; font-family: var(--font-mono);
+            box-shadow: 0 0 30px var(--cyan-dim);
+        }
+        .terminal-simulator .prompt { color: var(--success); }
+        .terminal-simulator .path { color: var(--cyan-primary); }
+        .terminal-simulator .output { color: var(--text-secondary); margin-left: 1rem; }
+
+        /* CONCEPT DIAGRAM */
+        .concept-diagram {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem; margin: 2rem 0; padding: 1.5rem;
+            background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 8px;
+        }
+        .concept-box {
+            padding: 1rem; background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 6px; text-align: center;
+        }
+        .concept-box h5 { font-family: var(--font-display); font-size: 0.9rem; color: var(--cyan-primary); margin-bottom: 0.3rem; }
+        .concept-box p { font-size: 13px; color: var(--text-secondary); margin: 0; }
+        .concept-arrow { display: flex; align-items: center; justify-content: center; color: var(--cyan-primary); font-size: 1.5rem; }
+
+        /* EXERCISE CARDS */
+        .exercise-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+        }
+        .exercise-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            padding: 2rem; border-radius: 8px; position: relative;
+        }
+        .exercise-card .level {
+            position: absolute; top: 1rem; right: 1rem;
+            font-family: var(--font-mono); font-size: 12px;
+            padding: 4px 10px; border-radius: 20px;
+        }
+        .exercise-card .level.easy { background: rgba(0, 255, 136, 0.1); color: var(--success); border: 1px solid var(--success); }
+        .exercise-card .level.medium { background: rgba(255, 170, 0, 0.1); color: var(--warning); border: 1px solid var(--warning); }
+        .exercise-card .level.hard { background: rgba(255, 68, 102, 0.1); color: var(--danger); border: 1px solid var(--danger); }
+        .exercise-card h4 {
+            font-family: var(--font-display); font-size: 1.1rem; color: var(--cyan-primary);
+            margin-bottom: 0.8rem; margin-top: 1.5rem;
+        }
+        .exercise-card p { color: var(--text-secondary); font-size: 15px; margin-bottom: 1rem; }
+
+        /* RESOURCE LIST */
+        .resource-list {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;
+        }
+        .resource-item {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            padding: 1.5rem; border-radius: 8px; transition: all 0.3s ease;
+        }
+        .resource-item:hover { border-color: var(--cyan-primary); transform: translateY(-3px); }
+        .resource-item h5 { font-family: var(--font-display); font-size: 1rem; color: var(--cyan-primary); margin-bottom: 0.5rem; }
+        .resource-item p { font-size: 14px; color: var(--text-secondary); margin: 0; }
+        .resource-item a { color: var(--cyan-primary); text-decoration: none; }
+        .resource-item a:hover { text-decoration: underline; }
+
+        /* FOOTER */
+        footer {
+            position: relative; z-index: 1; background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color); padding: 3rem 2rem; text-align: center;
+        }
+        .footer-logo { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 1.5rem; }
+        .footer-logo .logo-icon { width: 35px; height: 35px; font-size: 18px; }
+        footer p { color: var(--text-muted); font-size: 14px; font-family: var(--font-mono); }
+        footer .footer-links { display: flex; justify-content: center; gap: 2rem; margin-top: 1rem; flex-wrap: wrap; }
+        footer .footer-links a { color: var(--text-secondary); text-decoration: none; font-size: 14px; transition: color 0.3s ease; }
+        footer .footer-links a:hover { color: var(--cyan-primary); }
+
+        /* TABLE */
+        .info-table {
+            width: 100%; border-collapse: collapse; margin: 1.5rem 0;
+            background: var(--bg-tertiary); border-radius: 8px; overflow: hidden;
+        }
+        .info-table th {
+            background: var(--bg-secondary); color: var(--cyan-primary);
+            font-family: var(--font-display); font-size: 13px; text-transform: uppercase;
+            letter-spacing: 1px; padding: 12px 16px; text-align: left;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .info-table td {
+            padding: 12px 16px; color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color); font-size: 15px;
+        }
+        .info-table tr:last-child td { border-bottom: none; }
+        .info-table code { font-family: var(--font-mono); color: var(--cyan-primary); background: var(--bg-card); padding: 2px 6px; border-radius: 3px; font-size: 14px; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .step-header { flex-direction: column; text-align: center; }
+            .hero-stats { gap: 1.5rem; }
+            .concept-arrow { transform: rotate(90deg); }
+        }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--cyan-primary); border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="grid-overlay"></div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-icon">C</div>
+                <span class="logo-text">Cyber Academy</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#ambiente">Ambiente</a></li>
+                <li><a href="#dicionario">Dicionário</a></li>
+                <li><a href="#projeto">Projeto</a></li>
+                <li><a href="#commits">Commits</a></li>
+                <li><a href="#branches">Branches</a></li>
+                <li><a href="#github">GitHub</a></li>
+                <li><a href="#vercel">Vercel</a></li>
+                <li><a href="#avancado">Avançado</a></li>
+                <li><a href="#exercicios">Exercícios</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Curso Completo • 11 Módulos • Do Zero ao Profissional
+            </div>
+            <div class="hero-logo-large">C</div>
+            <h1>
+                Git <span class="highlight">Completo</span><br>
+                Projeto Órbita Tecnologia
+            </h1>
+            <p class="hero-subtitle">
+                Do ambiente ao deploy profissional. Aprenda Git, GitHub e Vercel com profundidade: versionamento, branches, Conventional Commits, SSH, Pull Requests, CI/CD e boas práticas de mercado.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-value">11</div>
+                    <div class="stat-label">Módulos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">50+</div>
+                    <div class="stat-label">Comandos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Prático</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">∞</div>
+                    <div class="stat-label">Commits</div>
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#ambiente" class="btn-primary">▶ Começar Jornada</a>
+                <a href="#exercicios" class="btn-secondary">↓ Ver Exercícios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLUXO GERAL -->
+    <section>
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">// O Fluxo Completo</span>
+                <h2 class="section-title">Como tudo <span class="highlight">funciona junto</span></h2>
+                <p class="section-desc">
+                    Entenda a relação entre as três ferramentas antes de começar.
+                </p>
+            </div>
+
+            <div class="flow-diagram fade-in">
+                <div class="flow-step">
+                    <div class="icon">️</div>
+                    <h4>SEU PC</h4>
+                    <p>Git versiona localmente</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="icon">🐙</div>
+                    <h4>GITHUB</h4>
+                    <p>Repositório na nuvem</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="icon">▲</div>
+                    <h4>VERCEL</h4>
+                    <p>Deploy automático</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="icon">🌐</div>
+                    <h4>INTERNET</h4>
+                    <p>Site no ar para todos</p>
+                </div>
+            </div>
+
+            <div class="info-box fade-in">
+                <h4>💡 A analogia definitiva</h4>
+                <p><strong>Git</strong> = Save Game no seu PC (versionamento local)<br>
+                <strong>GitHub</strong> = Google Drive do código (backup na nuvem + colaboração)<br>
+                <strong>Vercel</strong> = Vitrine da loja (site no ar, atualiza sozinho a cada push)</p>
+            </div>
+
+            <div class="concept-diagram fade-in">
+                <div class="concept-box">
+                    <h5>Working Directory</h5>
+                    <p>Onde você edita os arquivos</p>
+                </div>
+                <div class="concept-arrow">→</div>
+                <div class="concept-box">
+                    <h5>Staging Area</h5>
+                    <p>Fila de espera (git add)</p>
+                </div>
+                <div class="concept-arrow">→</div>
+                <div class="concept-box">
+                    <h5>Local Repository</h5>
+                    <p>Histórico no seu PC (git commit)</p>
+                </div>
+                <div class="concept-arrow">→</div>
+                <div class="concept-box">
+                    <h5>Remote Repository</h5>
+                    <p>GitHub na nuvem (git push)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREPARAÇÃO DO AMBIENTE -->
+    <section id="ambiente" class="step-section">
+        <div class="container">
+            <div class="step-header fade-in">
+                <div class="step-number">00</div>
+                <div class="step-title-group">
+                    <h2>Preparando o <span class="highlight">Ambiente</span></h2>
+                    <p>Instalação, configuração e boas práticas iniciais</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🖥️ Passo 1: Abrir o Terminal</h3>
+                <p>Você vai usar o terminal durante toda a aula. Escolha seu sistema:</p>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" onclick="showOS(event, 'win1')">Windows</div>
+                    <div class="os-tab" onclick="showOS(event, 'mac1')">Mac</div>
+                    <div class="os-tab" onclick="showOS(event, 'linux1')">Linux</div>
+                </div>
+
+                <div id="win1" class="os-content active">
+                    <ul>
+                        <li>Pressione <code>Win + R</code>, digite <code>cmd</code> e Enter</li>
+                        <li>Ou pesquise "PowerShell" no menu Iniciar (recomendado)</li>
+                        <li>Ou abra o "Git Bash" se instalou o Git</li>
+                        <li><strong>Dica:</strong> No Windows 11, clique com botão direito na pasta → "Abrir no Terminal"</li>
+                    </ul>
+                </div>
+                <div id="mac1" class="os-content">
+                    <ul>
+                        <li>Pressione <code>Cmd + Espaço</code>, digite "Terminal" e Enter</li>
+                        <li>Ou vá em Applications → Utilities → Terminal</li>
+                        <li>Recomendado: instale o <strong>iTerm2</strong> (melhor experiência)</li>
+                    </ul>
+                </div>
+                <div id="linux1" class="os-content">
+                    <ul>
+                        <li>Pressione <code>Ctrl + Alt + T</code></li>
+                        <li>Ou pesquise "Terminal" no menu de aplicações</li>
+                        <li>Recomendado: <strong>Terminator</strong> ou <strong>Konsole</strong></li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h4>💡 Comandos básicos de navegação</h4>
+                    <p><code>pwd</code> (Mac/Linux) ou <code>cd</code> (Windows) → mostra onde você está<br>
+                    <code>ls</code> (Mac/Linux) ou <code>dir</code> (Windows) → lista arquivos<br>
+                    <code>cd nome-da-pasta</code> → entra na pasta<br>
+                    <code>cd ..</code> → volta uma pasta<br>
+                    <code>clear</code> (Mac/Linux) ou <code>cls</code> (Windows) → limpa a tela</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🔧 Passo 2: Instalar o Git</h3>
+                
+                <div class="os-tabs">
+                    <div class="os-tab active" onclick="showOS(event, 'win2')">Windows</div>
+                    <div class="os-tab" onclick="showOS(event, 'mac2')">Mac</div>
+                    <div class="os-tab" onclick="showOS(event, 'linux2')">Linux</div>
+                </div>
+
+                <div id="win2" class="os-content active">
+                    <ul>
+                        <li>Acesse <a href="https://git-scm.com" target="_blank" style="color: var(--cyan-primary);">git-scm.com</a></li>
+                        <li>Baixe o instalador para Windows</li>
+                        <li>Instale com as opções padrão</li>
+                        <li>Em "Default editor", escolha VS Code ou Nano</li>
+                        <li>Em "Adjusting PATH", escolha "Git from the command line"</li>
+                        <li><strong>Reinicie o terminal</strong> após instalar</li>
+                    </ul>
+                </div>
+                <div id="mac2" class="os-content">
+                    <ul>
+                        <li>Abra o Terminal e rode: <code>xcode-select --install</code></li>
+                        <li>Ou instale via Homebrew: <code>brew install git</code></li>
+                        <li>Homebrew: <code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></li>
+                    </ul>
+                </div>
+                <div id="linux2" class="os-content">
+                    <ul>
+                        <li>Ubuntu/Debian: <code>sudo apt install git</code></li>
+                        <li>Fedora: <code>sudo dnf install git</code></li>
+                        <li>Arch: <code>sudo pacman -S git</code></li>
+                    </ul>
+                </div>
+
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal — Verificar instalação</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Verificar se o Git está instalado</span>
+<span class="command">git --version</span>
+
+<span class="comment"># Deve aparecer: git version 2.x.x</span>
+
+<span class="comment"># Verificar onde está instalado</span>
+<span class="command">which git</span>    <span class="comment"># Mac/Linux</span>
+<span class="command">where git</span>  <span class="comment"># Windows</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>⚙️ Passo 3: Configurar o Git (identidade)</h3>
+                <p>O Git precisa saber quem você é. Configure seu nome e email (use o mesmo do GitHub):</p>
+                
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal — Configuração global</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Configurar seu nome</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">user.name</span> <span class="string">"Seu Nome"</span>
+
+<span class="comment"># Configurar seu email (o mesmo do GitHub)</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">user.email</span> <span class="string">"seu@email.com"</span>
+
+<span class="comment"># Definir editor padrão (VS Code)</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">core.editor</span> <span class="string">"code --wait"</span>
+
+<span class="comment"># Definir branch padrão como 'main'</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">init.defaultBranch</span> <span class="string">main</span>
+
+<span class="comment"># Ativar cores no terminal</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">color.ui</span> <span class="string">auto</span>
+
+<span class="comment"># Verificar todas as configurações</span>
+<span class="command">git config</span> <span class="flag">--list</span>
+
+<span class="comment"># Ver configuração específica</span>
+<span class="command">git config</span> <span class="string">user.name</span></pre>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>💡 Por que isso é importante?</h4>
+                    <p>Essas informações aparecem em cada commit que você faz. Quando você subir o código para o GitHub, seu nome e email estarão associados a cada alteração. É sua "assinatura" no código. O <code>--global</code> aplica para todos os projetos. Você pode sobrescrever por projeto removendo o <code>--global</code>.</p>
+                </div>
+
+                <h4>🎯 Configurações recomendadas extras</h4>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal — Boas práticas</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Tratar quebras de linha automaticamente</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">core.autocrlf</span> <span class="string">true</span>  <span class="comment"># Windows</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">core.autocrlf</span> <span class="string">input</span> <span class="comment"># Mac/Linux</span>
+
+<span class="comment"># Alias úteis (atalhos)</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">alias.st</span> <span class="string">status</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">alias.co</span> <span class="string">checkout</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">alias.br</span> <span class="string">branch</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">alias.ci</span> <span class="string">commit</span>
+<span class="command">git config</span> <span class="flag">--global</span> <span class="string">alias.lg</span> <span class="string">"log --oneline --graph --all"</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🔐 Passo 4: Configurar SSH (Recomendado)</h3>
+                <p>SSH é mais seguro e prático que HTTPS. Você não precisa digitar senha toda vez.</p>
+                
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal — Gerar chave SSH</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Gerar chave SSH (substitua pelo seu email)</span>
+<span class="command">ssh-keygen</span> <span class="flag">-t ed25519</span> <span class="flag">-C</span> <span class="string">"seu@email.com"</span>
+
+<span class="comment"># Aceite o local padrão (Enter)</span>
+<span class="comment"># Digite uma senha forte (ou deixe vazio)</span>
+
+<span class="comment"># Iniciar o agente SSH</span>
+<span class="command">eval</span> <span class="string">"$(ssh-agent -s)"</span>
+
+<span class="comment"># Adicionar a chave ao agente</span>
+<span class="command">ssh-add</span> <span class="string">~/.ssh/id_ed25519</span>
+
+<span class="comment"># Copiar a chave pública</span>
+<span class="command">cat</span> <span class="string">~/.ssh/id_ed25519.pub</span>  <span class="comment"># Mac/Linux</span>
+<span class="command">type</span> <span class="string">%USERPROFILE%\.ssh\id_ed25519.pub</span>  <span class="comment"># Windows</span></pre>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>📋 Adicionar ao GitHub</h4>
+                    <p>1. Copie o output do comando acima (começa com <code>ssh-ed25519</code>)<br>
+                    2. Vá em GitHub → Settings → SSH and GPG keys<br>
+                    3. Clique em "New SSH key"<br>
+                    4. Cole a chave e salve<br>
+                    5. Teste: <code>ssh -T git@github.com</code></p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🐙 Passo 5: Criar conta no GitHub</h3>
+                <ul>
+                    <li>Acesse <a href="https://github.com" target="_blank" style="color: var(--cyan-primary);">github.com</a></li>
+                    <li>Clique em <strong>"Sign up"</strong></li>
+                    <li>Crie sua conta com email</li>
+                    <li>Confirme o email recebido</li>
+                    <li>Complete seu perfil (foto, bio, localização)</li>
+                    <li>Ative autenticação de dois fatores (2FA) — <strong>essencial para segurança</strong></li>
+                </ul>
+                <div class="info-box">
+                    <h4>💡 Seu portfólio técnico</h4>
+                    <p>O GitHub é o currículo do desenvolvedor. Empresas olham seu perfil para ver seus projetos. Mantenha-o ativo! Pinned repositories mostram seus melhores trabalhos.</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🚀 Passo 6: Criar conta na Vercel</h3>
+                <ul>
+                    <li>Acesse <a href="https://vercel.com" target="_blank" style="color: var(--cyan-primary);">vercel.com</a></li>
+                    <li>Clique em <strong>"Sign Up"</strong></li>
+                    <li>Escolha <strong>"Continue with GitHub"</strong> (mais fácil!)</li>
+                    <li>Autorize a Vercel a acessar seu GitHub</li>
+                    <li>Complete o perfil</li>
+                </ul>
+                <div class="info-box">
+                    <h4>💡 Por que login com GitHub?</h4>
+                    <p>A Vercel precisa acessar seus repositórios para fazer deploy automático. Usar o GitHub simplifica tudo e mantém suas contas sincronizadas.</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>📦 Passo 7: Instalar Node.js (Opcional mas recomendado)</h3>
+                <p>Necessário para algumas ferramentas e para a Vercel CLI:</p>
+                <ul>
+                    <li>Acesse <a href="https://nodejs.org" target="_blank" style="color: var(--cyan-primary);">nodejs.org</a></li>
+                    <li>Baixe a versão <strong>LTS</strong> (mais estável)</li>
+                    <li>Instale com opções padrão</li>
+                    <li>Verifique: <code>node --version</code> e <code>npm --version</code></li>
+                </ul>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>✅ Checklist Final do Ambiente</h3>
+                <ul>
+                    <li>✓ Terminal aberto e funcionando</li>
+                    <li>✓ Git instalado (<code>git --version</code> funciona)</li>
+                    <li>✓ Git configurado (user.name e user.email)</li>
+                    <li>✓ Editor padrão definido</li>
+                    <li>✓ Branch padrão como 'main'</li>
+                    <li>✓ Chave SSH configurada (recomendado)</li>
+                    <li>✓ Conta no GitHub criada e confirmada</li>
+                    <li>✓ 2FA ativado no GitHub</li>
+                    <li>✓ Conta na Vercel criada (login com GitHub)</li>
+                    <li>✓ Node.js instalado (opcional)</li>
+                </ul>
+                <div class="success-box">
+                    <h4> Ambiente pronto!</h4>
+                    <p>Agora você está pronto para começar o projeto. Vamos versionar o site da Órbita Tecnologia como um profissional!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DICIONÁRIO GIT -->
+    <section id="dicionario">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">// 01 — Fundamentos</span>
+                <h2 class="section-title">Dicionário Completo do <span class="highlight">Git</span></h2>
+                <p class="section-desc">
+                    Antes de codar, você precisa falar a língua. Entenda o que cada comando e termo significa.
+                </p>
+            </div>
+
+            <div class="glossary-grid">
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>git init</code></div>
+                    <div class="term-meaning">Initialize (Inicializar)</div>
+                    <p><strong>O que é:</strong> O comando que dá vida ao repositório.<br><strong>Para que serve:</strong> Cria a pasta oculta <code>.git</code> que começa a rastrear todas as mudanças na pasta atual. É o "nascimento" do seu projeto no Git.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>git add</code></div>
+                    <div class="term-meaning">Adicionar (Staging Area)</div>
+                    <p><strong>O que é:</strong> O comando que seleciona as mudanças.<br><strong>Para que serve:</strong> Move os arquivos modificados para a "Staging Area" (a fila de espera). Você está dizendo ao Git: "Quero incluir estas mudanças na próxima foto". Use <code>git add .</code> para tudo ou <code>git add arquivo.txt</code> para específico.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>git commit</code></div>
+                    <div class="term-meaning">Commitar (Salvar Snapshot)</div>
+                    <p><strong>O que é:</strong> O ato de salvar uma versão.<br><strong>Para que serve:</strong> Tira uma "foto" (snapshot) do seu projeto naquele exato momento. Cria um ponto de restauração no histórico com uma mensagem descritiva. Cada commit tem um hash único (ex: <code>a1b2c3d</code>).</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>branch</code></div>
+                    <div class="term-meaning">Galho / Ramificação</div>
+                    <p><strong>O que é:</strong> Uma linha do tempo paralela.<br><strong>Para que serve:</strong> Permite trabalhar em novas funcionalidades sem quebrar o código principal. A branch principal geralmente se chama <code>main</code> ou <code>master</code>. Você pode criar branches para features, bugs, experiments.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>.gitignore</code></div>
+                    <div class="term-meaning">Lista de Ignorados</div>
+                    <p><strong>O que é:</strong> Um arquivo de configuração.<br><strong>Para que serve:</strong> Diz ao Git quais arquivos ele deve <strong>ignorar</strong> (fingir que não existem). Essencial para não subir senhas, arquivos temporários ou pastas pesadas de dependências.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>dist/</code> & <code>build/</code></div>
+                    <div class="term-meaning">Pastas de Compilação</div>
+                    <p><strong>O que são:</strong> Diretórios gerados automaticamente.<br><strong>Para que servem:</strong> Contêm o código final "compilado" ou "minificado" por ferramentas como Webpack ou Vite. <strong>Nunca</strong> devem ir para o Git, pois são gerados a partir do código fonte.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>--oneline</code></div>
+                    <div class="term-meaning">Flag de Formatação</div>
+                    <p><strong>O que é:</strong> Um modificador de comando.<br><strong>Para que serve:</strong> Usado com <code>git log --oneline</code>. Resume o histórico de commits para mostrar apenas uma linha por commit (hash curto + mensagem), facilitando a leitura.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>git remote</code></div>
+                    <div class="term-meaning">Repositório Remoto</div>
+                    <p><strong>O que é:</strong> Versão do seu projeto hospedada em outro lugar (geralmente GitHub).<br><strong>Para que serve:</strong> Permite colaborar com outras pessoas. <code>origin</code> é o nome padrão do remoto principal. Use <code>git remote -v</code> para ver os remotos configurados.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>git push</code></div>
+                    <div class="term-meaning">Empurrar (Enviar)</div>
+                    <p><strong>O que é:</strong> O comando de upload.<br><strong>Para que serve:</strong> Envia seus commits locais para o repositório remoto (origin/GitHub). É o momento em que seu código fica disponível na nuvem para sua equipe ou para o deploy.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>git pull</code></div>
+                    <div class="term-meaning">Puxar (Baixar)</div>
+                    <p><strong>O que é:</strong> O comando de download.<br><strong>Para que serve:</strong> Baixa as mudanças do repositório remoto e as mescla (merge) com seu código local. É <code>git fetch</code> + <code>git merge</code> em um só comando. Faça isso antes de começar a trabalhar!</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>git clone</code></div>
+                    <div class="term-meaning">Clonar</div>
+                    <p><strong>O que é:</strong> Copia um repositório remoto inteiro.<br><strong>Para que serve:</strong> Baixa o projeto completo (código + histórico) para seu PC. Use para começar a trabalhar em projetos existentes: <code>git clone URL</code>.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>git status</code></div>
+                    <div class="term-meaning">Status do Repositório</div>
+                    <p><strong>O que é:</strong> O painel de controle do Git.<br><strong>Para que serve:</strong> Mostra o estado atual: branch ativa, arquivos modificados, arquivos na fila (staged), arquivos não rastreados. Use com frequência!</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>git diff</code></div>
+                    <div class="term-meaning">Diferenças</div>
+                    <p><strong>O que é:</strong> Mostra as mudanças não commitadas.<br><strong>Para que serve:</strong> Compara o estado atual com o último commit. Útil para revisar o que você mudou antes de commitar.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>HEAD</code></div>
+                    <div class="term-meaning">Ponteiro Atual</div>
+                    <p><strong>O que é:</strong> Referência ao commit atual.<br><strong>Para que serve:</strong> <code>HEAD</code> aponta para onde você está. <code>HEAD~1</code> é o commit anterior. Usado em comandos como <code>git reset HEAD~1</code>.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>git merge</code></div>
+                    <div class="term-meaning">Mesclar</div>
+                    <p><strong>O que é:</strong> Junta duas branches.<br><strong>Para que serve:</strong> Incorpora as mudanças de uma branch em outra. Ex: <code>git merge feature-login</code> traz as mudanças da branch feature-login para a branch atual.</p>
+                </div>
+
+                <div class="glossary-card fade-in">
+                    <div class="term-title"><code>git stash</code></div>
+                    <div class="term-meaning">Guardar Temporariamente</div>
+                    <p><strong>O que é:</strong> Guarda mudanças não commitadas.<br><strong>Para que serve:</strong> Quando você precisa trocar de branch mas tem mudanças em andamento. <code>git stash</code> guarda, <code>git stash pop</code> recupera.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJETO ÓRBITA -->
+    <section id="projeto" class="step-section">
+        <div class="container">
+            <div class="step-header fade-in">
+                <div class="step-number">01</div>
+                <div class="step-title-group">
+                    <h2>Projeto <span class="highlight">Órbita Tecnologia</span></h2>
+                    <p>Configurando o repositório e o .gitignore</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>📁 Etapa 1: Organizar o Projeto</h3>
+                <p>Crie a pasta do projeto e navegue até ela pelo terminal:</p>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Criar e entrar na pasta</span>
+<span class="command">mkdir</span> <span class="string">orbita-tecnologia</span>
+<span class="command">cd</span> <span class="string">orbita-tecnologia</span>
+
+<span class="comment"># Verificar se está na pasta certa</span>
+<span class="command">dir</span>   <span class="comment"># Windows</span>
+<span class="command">ls</span>    <span class="comment"># Mac/Linux</span>
+
+<span class="comment"># Caminho completo (exemplos)</span>
+<span class="comment"># Windows: cd C:\Users\SeuUsuario\Desktop\orbita-tecnologia</span>
+<span class="comment"># Mac/Linux: cd ~/Desktop/orbita-tecnologia</span></pre>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>💡 Dica do Professor</h4>
+                    <p>Copie o arquivo <code>index.html</code> (fornecido pelo instrutor) para dentro desta pasta antes de continuar. O Git só versiona o que está dentro da pasta.</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>⚙️ Etapa 2: Inicializar o Repositório Git</h3>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Inicializa o Git (cria a pasta .git)</span>
+<span class="command">git init</span></pre>
+                    </div>
+                </div>
+                <div class="terminal-simulator">
+                    <div><span class="prompt">$</span> <span class="path">~/orbita-tecnologia</span> git init</div>
+                    <div class="output">Initialized empty Git repository in /orbita-tecnologia/.git/</div>
+                </div>
+                <div class="success-box">
+                    <h4>✅ Resultado esperado</h4>
+                    <p>Agora você tem um repositório Git! Uma pasta oculta <code>.git</code> foi criada. Ela é o "cérebro" do versionamento. <strong>Nunca delete ou modifique essa pasta manualmente.</strong></p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🔍 Etapa 3: Verificar o Status</h3>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="command">git status</span></pre>
+                    </div>
+                </div>
+                <div class="terminal-simulator">
+                    <div><span class="prompt">$</span> <span class="path">git status</span></div>
+                    <div class="output">On branch main<br>No commits yet<br>Untracked files:<br>&nbsp;&nbsp;index.html</div>
+                </div>
+                <div class="info-box">
+                    <h4>💡 O que isso significa?</h4>
+                    <p>O Git detectou o <code>index.html</code>, mas ele ainda não está sendo versionado (está em vermelho = untracked). Vamos resolver isso.</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🛡️ Etapa 4: Criar o .gitignore</h3>
+                <p>O <code>.gitignore</code> diz ao Git quais arquivos <strong>NÃO</strong> devem ser versionados:</p>
+                
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Criar o arquivo</span>
+<span class="command">echo</span> <span class="string">"# Arquivos ignorados pelo Git"</span> <span class="command">&gt;</span> <span class="string">.gitignore</span></pre>
+                    </div>
+                </div>
+
+                <p>Agora abra o <code>.gitignore</code> no seu editor e adicione:</p>
+
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">.gitignore</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Dependências (para projetos futuros)</span>
+<span class="string">node_modules/</span>
+
+<span class="comment"># Arquivos de ambiente (senhas, chaves)</span>
+<span class="string">.env</span>
+<span class="string">.env.local</span>
+<span class="string">.env.production</span>
+
+<span class="comment"># Pastas de build (geradas automaticamente)</span>
+<span class="string">dist/</span>
+<span class="string">build/</span>
+<span class="string">out/</span>
+
+<span class="comment"># Logs</span>
+<span class="string">*.log</span>
+<span class="string">npm-debug.log*</span>
+<span class="string">yarn-debug.log*</span>
+
+<span class="comment"># Arquivos do sistema</span>
+<span class="string">.DS_Store</span>
+<span class="string">Thumbs.db</span>
+<span class="string">desktop.ini</span>
+
+<span class="comment"># Arquivos temporários</span>
+<span class="string">*.tmp</span>
+<span class="string">*.temp</span>
+<span class="string">*.swp</span>
+<span class="string">*.swo</span>
+
+<span class="comment"># IDEs</span>
+<span class="string">.vscode/</span>
+<span class="string">.idea/</span>
+<span class="string">*.sublime-project</span>
+
+<span class="comment"># Coverage de testes</span>
+<span class="string">coverage/</span>
+<span class="string">.nyc_output/</span></pre>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Por que ignorar dist/ e build/?</h4>
+                    <p>Essas pastas são geradas automaticamente por ferramentas de build. Se você enviá-las para o Git, seu repositório ficará gigante e cheio de conflitos. O Git deve versionar o <strong>código fonte</strong>, não o resultado compilado.</p>
+                </div>
+
+                <div class="danger-box">
+                    <h4>🚨 Nunca ignore o .gitignore!</h4>
+                    <p>O arquivo <code>.gitignore</code> DEVE ser versionado. Ele é parte do projeto e todos os colaboradores precisam das mesmas regras.</p>
+                </div>
+
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal — Verificar novamente</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="command">git status</span>
+
+<span class="comment"># Agora deve mostrar:</span>
+<span class="comment"># Untracked files:</span>
+<span class="comment">#   .gitignore</span>
+<span class="comment">#   index.html</span></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMITS ATÔMICOS -->
+    <section id="commits">
+        <div class="container">
+            <div class="step-header fade-in">
+                <div class="step-number">02</div>
+                <div class="step-title-group">
+                    <h2>Commits <span class="highlight">Atômicos</span></h2>
+                    <p>Usando o padrão Conventional Commits</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🧬 O que são Commits Atômicos?</h3>
+                <p>Um commit atômico representa <strong>uma única mudança lógica</strong>. Não misture correção de bugs com novas funcionalidades no mesmo commit. Isso facilita reverter erros e entender o histórico.</p>
+                
+                <h4>Regras de ouro:</h4>
+                <ul>
+                    <li>Cada commit deve fazer apenas UMA coisa</li>
+                    <li>O projeto deve funcionar após cada commit</li>
+                    <li>A mensagem deve explicar o "porquê", não o "como"</li>
+                    <li>Commits pequenos são melhores que commits grandes</li>
+                </ul>
+
+                <h3 style="margin-top: 2rem;">📝 Conventional Commits</h3>
+                <p>Um padrão de mercado para escrever mensagens de commit claras. A estrutura é: <code>tipo(escopo): descrição</code></p>
+
+                <div class="commit-badges">
+                    <div class="commit-badge feat">
+                        <h4>feat:</h4>
+                        <p><strong>Feature.</strong> Adiciona uma nova funcionalidade ao projeto. Ex: "adiciona sistema de login".</p>
+                    </div>
+                    <div class="commit-badge fix">
+                        <h4>fix:</h4>
+                        <p><strong>Fix.</strong> Corrige um bug ou erro. Ex: "corrige erro no botão de submit".</p>
+                    </div>
+                    <div class="commit-badge style">
+                        <h4>style:</h4>
+                        <p><strong>Style.</strong> Mudanças visuais que não afetam a lógica (CSS, formatação). Ex: "ajusta cores do tema".</p>
+                    </div>
+                    <div class="commit-badge chore">
+                        <h4>chore:</h4>
+                        <p><strong>Chore.</strong> Tarefas de manutenção, configuração ou build. Não afeta o código final. Ex: "adiciona .gitignore".</p>
+                    </div>
+                    <div class="commit-badge docs">
+                        <h4>docs:</h4>
+                        <p><strong>Docs.</strong> Mudanças apenas na documentação. Ex: "atualiza README com instruções".</p>
+                    </div>
+                    <div class="commit-badge refactor">
+                        <h4>refactor:</h4>
+                        <p><strong>Refactor.</strong> Refatoração de código sem mudar comportamento. Ex: "simplifica função de validação".</p>
+                    </div>
+                </div>
+
+                <h4>Exemplos de mensagens completas:</h4>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">Exemplos de Conventional Commits</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Formato: tipo(escopo): descrição</span>
+
+<span class="type-feat">feat</span>(auth): adiciona login com Google OAuth
+<span class="type-fix">fix</span>(api): corrige timeout na requisição de usuários
+<span class="type-style">style</span>(header): ajusta padding e cores do menu
+<span class="type-chore">chore</span>(deps): atualiza dependências para versões mais recentes
+<span class="type-docs">docs</span>(readme): adiciona seção de instalação
+<span class="type-refactor">refactor</span>(utils): simplifica função de formatação de data
+
+<span class="comment"># Com body e footer (commits mais complexos)</span>
+<span class="type-fix">fix</span>(cart): corrige cálculo de frete para CEPs inválidos
+
+Corrige bug que retornava valor negativo quando o CEP
+não era encontrado na base dos Correios.
+
+Closes #123</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🔧 Etapa 5: Fazendo os Commits da Órbita</h3>
+                <p>Vamos versionar o site da Órbita Tecnologia separando cada parte:</p>
+                
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal — Commits Atômicos</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Commit 1: Configuração do .gitignore</span>
+<span class="command">git add</span> <span class="string">.gitignore</span>
+<span class="command">git commit</span> <span class="flag">-m</span> <span class="string">"<span class="type-chore">chore</span>: adiciona arquivo .gitignore"</span>
+
+<span class="comment"># Commit 2: Estrutura HTML</span>
+<span class="command">git add</span> <span class="string">index.html</span>
+<span class="command">git commit</span> <span class="flag">-m</span> <span class="string">"<span class="type-feat">feat</span>: adiciona estrutura HTML do site Orbita Tecnologia"</span>
+
+<span class="comment"># Commit 3: Estilos CSS</span>
+<span class="command">git add</span> <span class="string">index.html</span>
+<span class="command">git commit</span> <span class="flag">-m</span> <span class="string">"<span class="type-style">style</span>: adiciona sistema de design e estilos visuais"</span>
+
+<span class="comment"># Commit 4: Segurança (CSP)</span>
+<span class="command">git add</span> <span class="string">index.html</span>
+<span class="command">git commit</span> <span class="flag">-m</span> <span class="string">"<span class="type-feat">feat</span>: adiciona camadas de seguranca e Content Security Policy"</span>
+
+<span class="comment"># Commit 5: Interatividade (JS)</span>
+<span class="command">git add</span> <span class="string">index.html</span>
+<span class="command">git commit</span> <span class="flag">-m</span> <span class="string">"<span class="type-feat">feat</span>: implementa Orbita Shield, terminal e calculadora"</span>
+
+<span class="comment"># Commit 6: Responsividade</span>
+<span class="command">git add</span> <span class="string">index.html</span>
+<span class="command">git commit</span> <span class="flag">-m</span> <span class="string">"<span class="type-style">style</span>: ajusta responsividade e melhorias de UX"</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>📜 Etapa 6: Visualizar o Histórico</h3>
+                <p>Use o <code>--oneline</code> para ver a história do projeto de forma limpa:</p>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Histórico simples</span>
+<span class="command">git log</span> <span class="flag">--oneline</span>
+
+<span class="comment"># Histórico com gráfico de branches</span>
+<span class="command">git log</span> <span class="flag">--oneline --graph --all</span>
+
+<span class="comment"># Histórico com autor e data</span>
+<span class="command">git log</span> <span class="flag">--oneline --author="Seu Nome"</span>
+
+<span class="comment"># Últimos 5 commits</span>
+<span class="command">git log</span> <span class="flag">-5 --oneline</span></pre>
+                    </div>
+                </div>
+
+                <div class="terminal-simulator">
+                    <div><span class="prompt">$</span> <span class="path">git log --oneline</span></div>
+                    <div class="output">f1e2d3c style: ajusta responsividade e melhorias de UX<br>c4b5a6f feat: implementa Orbita Shield, terminal e calculadora interativa<br>d7e8f9g feat: adiciona camadas de seguranca e Content Security Policy<br>h0i1j2k style: adiciona sistema de design e estilos visuais<br>l3m4n5o feat: adiciona estrutura HTML do site Orbita<br>p6q7r8s chore: adiciona arquivo .gitignore</div>
+                </div>
+
+                <div class="info-box">
+                    <h4>🤔 Perguntas para reflexão</h4>
+                    <p>1. Quantos commits você fez?<br>
+                    2. Qual foi o primeiro commit?<br>
+                    3. Qual foi o último commit?<br>
+                    4. Como as mensagens contam a história do projeto?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANCHES -->
+    <section id="branches" class="step-section">
+        <div class="container">
+            <div class="step-header fade-in">
+                <div class="step-number">03</div>
+                <div class="step-title-group">
+                    <h2>Trabalhando com <span class="highlight">Branches</span></h2>
+                    <p>Linhas do tempo paralelas para desenvolvimento seguro</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🌳 O que são Branches?</h3>
+                <p>Branches são linhas do tempo paralelas. Elas permitem que você trabalhe em novas funcionalidades, corrija bugs ou faça experimentos <strong>sem afetar o código principal</strong>.</p>
+                
+                <div class="concept-diagram">
+                    <div class="concept-box">
+                        <h5>main</h5>
+                        <p>Branch principal (produção)</p>
+                    </div>
+                    <div class="concept-arrow">→</div>
+                    <div class="concept-box">
+                        <h5>develop</h5>
+                        <p>Branch de desenvolvimento</p>
+                    </div>
+                    <div class="concept-arrow">→</div>
+                    <div class="concept-box">
+                        <h5>feature/*</h5>
+                        <p>Novas funcionalidades</p>
+                    </div>
+                    <div class="concept-arrow">→</div>
+                    <div class="concept-box">
+                        <h5>bugfix/*</h5>
+                        <p>Correções de bugs</p>
+                    </div>
+                </div>
+
+                <h4>Fluxo Git Flow (padrão de mercado):</h4>
+                <ul>
+                    <li><code>main</code> — Código em produção (sempre estável)</li>
+                    <li><code>develop</code> — Branch de desenvolvimento</li>
+                    <li><code>feature/nome-da-feature</code> — Novas funcionalidades</li>
+                    <li><code>bugfix/nome-do-bug</code> — Correções de bugs</li>
+                    <li><code>hotfix/nome-do-hotfix</code> — Correções urgentes em produção</li>
+                </ul>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🔧 Comandos Essenciais de Branch</h3>
+                
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal — Gerenciamento de Branches</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Listar todas as branches</span>
+<span class="command">git branch</span>
+
+<span class="comment"># Listar branches com última atividade</span>
+<span class="command">git branch</span> <span class="flag">-v</span>
+
+<span class="comment"># Criar nova branch</span>
+<span class="command">git branch</span> <span class="string">feature-nova-pagina</span>
+
+<span class="comment"># Criar e já trocar para a branch</span>
+<span class="command">git checkout</span> <span class="flag">-b</span> <span class="string">feature-nova-pagina</span>
+
+<span class="comment"># Forma moderna (Git 2.23+)</span>
+<span class="command">git switch</span> <span class="flag">-c</span> <span class="string">feature-nova-pagina</span>
+
+<span class="comment"># Trocar de branch</span>
+<span class="command">git checkout</span> <span class="string">main</span>
+<span class="command">git switch</span> <span class="string">main</span>
+
+<span class="comment"># Voltar para a branch anterior</span>
+<span class="command">git checkout</span> <span class="flag">-</span>
+
+<span class="comment"># Deletar branch local</span>
+<span class="command">git branch</span> <span class="flag">-d</span> <span class="string">feature-nova-pagina</span>
+
+<span class="comment"># Deletar branch forçadamente</span>
+<span class="command">git branch</span> <span class="flag">-D</span> <span class="string">feature-nova-pagina</span>
+
+<span class="comment"># Renomear branch</span>
+<span class="command">git branch</span> <span class="flag">-m</span> <span class="string">nome-antigo</span> <span class="string">nome-novo</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🔧 Etapa 7: Prática com Branches</h3>
+                <p>Vamos criar uma branch para adicionar uma nova seção ao site:</p>
+                
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal — Criando e trabalhando em branch</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Criar e entrar na branch</span>
+<span class="command">git checkout</span> <span class="flag">-b</span> <span class="string">feature-secao-equipe</span>
+
+<span class="comment"># Verificar que mudou de branch</span>
+<span class="command">git branch</span>
+
+<span class="comment"># Fazer alterações no index.html...</span>
+<span class="comment"># (adicione a seção de equipe)</span>
+
+<span class="comment"># Commitar as mudanças</span>
+<span class="command">git add</span> <span class="string">index.html</span>
+<span class="command">git commit</span> <span class="flag">-m</span> <span class="string">"<span class="type-feat">feat</span>: adiciona seção de equipe com fotos"</span>
+
+<span class="comment"># Voltar para a main</span>
+<span class="command">git checkout</span> <span class="string">main</span>
+
+<span class="comment"># Mesclar a branch feature na main</span>
+<span class="command">git merge</span> <span class="string">feature-secao-equipe</span>
+
+<span class="comment"># Deletar a branch (já foi mesclada)</span>
+<span class="command">git branch</span> <span class="flag">-d</span> <span class="string">feature-secao-equipe</span></pre>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Conflitos de Merge</h4>
+                    <p>Se duas branches modificam o mesmo arquivo nas mesmas linhas, o Git não sabe qual versão manter. Isso gera um <strong>conflito</strong>. Você precisa abrir o arquivo, escolher qual versão manter, e depois fazer <code>git add</code> + <code>git commit</code> para resolver.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GITHUB AVANÇADO -->
+    <section id="github" class="step-section">
+        <div class="container">
+            <div class="step-header fade-in">
+                <div class="step-number">04</div>
+                <div class="step-title-group">
+                    <h2>GitHub <span class="highlight">Profissional</span></h2>
+                    <p>Repositórios, Pull Requests e colaboração</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🐙 Etapa 8: Criar Repositório no GitHub</h3>
+                <ul>
+                    <li>Acesse <a href="https://github.com" target="_blank" style="color: var(--cyan-primary);">github.com</a> e faça login</li>
+                    <li>Clique no botão <strong>"+"</strong> → <strong>"New repository"</strong></li>
+                    <li>Preencha:
+                        <ul>
+                            <li><strong>Repository name:</strong> <code>orbita-tecnologia</code></li>
+                            <li><strong>Description:</strong> Site da Órbita Tecnologia - infraestrutura crítica, nuvem soberana e IA</li>
+                            <li><strong>Public</strong> ou <strong>Private</strong> (escolha)</li>
+                        </ul>
+                    </li>
+                    <li><strong>NÃO marque</strong> "Add a README file"</li>
+                    <li><strong>NÃO marque</strong> "Add .gitignore"</li>
+                    <li><strong>NÃO marque</strong> "Add a license"</li>
+                    <li>Clique em <strong>"Create repository"</strong></li>
+                </ul>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🔗 Etapa 9: Conectar ao GitHub</h3>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Conectar via HTTPS</span>
+<span class="command">git remote add origin</span> <span class="string">https://github.com/SEU_USUARIO/orbita-tecnologia.git</span>
+
+<span class="comment"># Ou via SSH (se configurou)</span>
+<span class="command">git remote add origin</span> <span class="string">git@github.com:SEU_USUARIO/orbita-tecnologia.git</span>
+
+<span class="comment"># Verificar conexão</span>
+<span class="command">git remote</span> <span class="flag">-v</span>
+
+<span class="comment"># Renomear branch para main</span>
+<span class="command">git branch</span> <span class="flag">-M</span> <span class="string">main</span>
+
+<span class="comment"># Enviar tudo para o GitHub</span>
+<span class="command">git push</span> <span class="flag">-u origin main</span></pre>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>💡 HTTPS vs SSH</h4>
+                    <p><strong>HTTPS:</strong> Mais simples de configurar, mas pede senha/token a cada push<br>
+                    <strong>SSH:</strong> Mais seguro e prático, usa chave criptográfica. Recomendado para uso diário.</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3> Etapa 10: Criar README.md</h3>
+                <p>O README é a "capa" do seu projeto. Todo bom projeto tem um:</p>
+                
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">README.md</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="command"># 🚀 Órbita Tecnologia</span>
+
+Site institucional da Órbita Tecnologia, especializada em 
+infraestrutura crítica, nuvem soberana e inteligência artificial.
+
+## 📋 Sobre
+
+A Órbita Tecnologia oferece soluções tecnológicas de ponta 
+para empresas que precisam de segurança e performance.
+
+## ️ Tecnologias
+
+- HTML5
+- CSS3
+- JavaScript
+- Git & GitHub
+
+##  Como rodar localmente
+
+<span class="string">```bash</span>
+git clone https://github.com/SEU_USUARIO/orbita-tecnologia.git
+cd orbita-tecnologia
+<span class="string">```</span>
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT.</pre>
+                    </div>
+                </div>
+
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="command">git add</span> <span class="string">README.md</span>
+<span class="command">git commit</span> <span class="flag">-m</span> <span class="string">"<span class="type-docs">docs</span>: adiciona README com documentação do projeto"</span>
+<span class="command">git push</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🔀 Etapa 11: Pull Requests (PR)</h3>
+                <p>Em equipes, não se faz push direto na main. Usa-se Pull Requests:</p>
+                
+                <ol>
+                    <li>Crie uma branch: <code>git checkout -b feature-nova</code></li>
+                    <li>Faça suas mudanças e commit</li>
+                    <li>Push da branch: <code>git push origin feature-nova</code></li>
+                    <li>No GitHub, clique em "Compare & pull request"</li>
+                    <li>Descreva as mudanças</li>
+                    <li>Solicite revisão de colegas</li>
+                    <li>Após aprovação, clique em "Merge pull request"</li>
+                </ol>
+
+                <div class="info-box">
+                    <h4>💡 Por que usar PRs?</h4>
+                    <p>Pull Requests permitem code review, discussão de mudanças, testes automatizados e garantem que apenas código revisado chegue à main. É essencial em equipes!</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3> Etapa 12: Fork e Contribuição</h3>
+                <p>Para contribuir com projetos de outras pessoas:</p>
+                <ol>
+                    <li>Faça <strong>Fork</strong> do repositório (copia para sua conta)</li>
+                    <li>Clone o fork: <code>git clone URL_DO_SEU_FORK</code></li>
+                    <li>Crie uma branch: <code>git checkout -b minha-contribuicao</code></li>
+                    <li>Faça as mudanças e commit</li>
+                    <li>Push: <code>git push origin minha-contribuicao</code></li>
+                    <li>No GitHub original, abra um Pull Request</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- VERCEL -->
+    <section id="vercel">
+        <div class="container">
+            <div class="step-header fade-in">
+                <div class="step-number">05</div>
+                <div class="step-title-group">
+                    <h2>Vercel: <span class="highlight">Deploy Profissional</span></h2>
+                    <p>Publicação automática e CI/CD</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🚀 Etapa 13: Publicar na Vercel</h3>
+                <ul>
+                    <li>Acesse <a href="https://vercel.com" target="_blank" style="color: var(--cyan-primary);">vercel.com</a> e faça login com sua conta do GitHub</li>
+                    <li>Clique em <strong>"Add New..."</strong> → <strong>"Project"</strong></li>
+                    <li>Na lista de repositórios, clique em <strong>"Import"</strong> ao lado de <code>orbita-tecnologia</code></li>
+                    <li>A Vercel vai detectar automaticamente que é um projeto estático (HTML)</li>
+                    <li>Configure (opcional):
+                        <ul>
+                            <li><strong>Framework Preset:</strong> Other</li>
+                            <li><strong>Root Directory:</strong> ./</li>
+                            <li><strong>Build Command:</strong> (deixe vazio para HTML puro)</li>
+                            <li><strong>Output Directory:</strong> ./</li>
+                        </ul>
+                    </li>
+                    <li>Clique em <strong>"Deploy"</strong></li>
+                    <li>Aguarde alguns segundos...</li>
+                </ul>
+
+                <div class="terminal-simulator">
+                    <div><span class="prompt">$</span> <span class="path">Vercel Deploy</span></div>
+                    <div class="output">🔍 Inspecting project...<br>✅ Build completed<br>🚀 Deploying to edge network...<br>🎉 Production: https://orbita-tecnologia.vercel.app</div>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🔄 Etapa 14: Testar o Fluxo de Atualização Automática</h3>
+                <p>Agora vamos fazer alterações no site para ver o deploy automático funcionando:</p>
+
+                <h4>Alteração 1 – Mudar o Título (fix)</h4>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="command">git add</span> <span class="string">index.html</span>
+<span class="command">git commit</span> <span class="flag">-m</span> <span class="string">"<span class="type-fix">fix</span>: atualiza titulo da pagina para v2.0"</span>
+<span class="command">git push</span></pre>
+                    </div>
+                </div>
+
+                <h4>Alteração 2 – Mudar o Hero (feat)</h4>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="command">git add</span> <span class="string">index.html</span>
+<span class="command">git commit</span> <span class="flag">-m</span> <span class="string">"<span class="type-feat">feat</span>: atualiza mensagem do hero para 'Move o Brasil'"</span>
+<span class="command">git push</span></pre>
+                    </div>
+                </div>
+
+                <h4>Alteração 3 – Mudar a Cor do Tema (style)</h4>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="command">git add</span> <span class="string">index.html</span>
+<span class="command">git commit</span> <span class="flag">-m</span> <span class="string">"<span class="type-style">style</span>: altera cor primaria para verde (tema atualizado)"</span>
+<span class="command">git push</span></pre>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>✨ A Mágica do CI/CD</h4>
+                    <p>Ao dar <code>git push</code>, o GitHub avisa a Vercel. A Vercel baixa o código, processa e atualiza o site no ar automaticamente em cerca de 10 a 30 segundos. Recarregue a página e veja a mudança!</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>⚙️ Recursos Avançados da Vercel</h3>
+                
+                <h4>Domínio Personalizado</h4>
+                <ul>
+                    <li>No dashboard da Vercel, vá em "Settings" → "Domains"</li>
+                    <li>Adicione seu domínio (ex: orbitatecnologia.com.br)</li>
+                    <li>Configure os registros DNS no seu provedor de domínio</li>
+                    <li>A Vercel cuida do SSL (HTTPS) automaticamente</li>
+                </ul>
+
+                <h4>Variáveis de Ambiente</h4>
+                <ul>
+                    <li>Vá em "Settings" → "Environment Variables"</li>
+                    <li>Adicione variáveis como <code>API_KEY</code>, <code>DATABASE_URL</code></li>
+                    <li>Disponíveis em diferentes ambientes: Production, Preview, Development</li>
+                </ul>
+
+                <h4>Preview Deployments</h4>
+                <ul>
+                    <li>Cada Pull Request gera um deploy de preview automático</li>
+                    <li>URL única para testar antes de mergear</li>
+                    <li>Perfeito para code review visual</li>
+                </ul>
+
+                <h4>Analytics</h4>
+                <ul>
+                    <li>Vercel oferece analytics nativo</li>
+                    <li>Web Vitals, performance, geografia dos visitantes</li>
+                    <li>Ative em "Analytics" no dashboard</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- GIT AVANÇADO -->
+    <section id="avancado" class="step-section">
+        <div class="container">
+            <div class="step-header fade-in">
+                <div class="step-number">06</div>
+                <div class="step-title-group">
+                    <h2>Git <span class="highlight">Avançado</span></h2>
+                    <p>Comandos poderosos para o dia a dia</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3> Desfazendo Mudanças</h3>
+                
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal — Desfazer operações</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Desfazer mudanças no working directory</span>
+<span class="command">git restore</span> <span class="string">arquivo.txt</span>
+
+<span class="comment"># Tirar arquivo da staging area</span>
+<span class="command">git restore</span> <span class="flag">--staged</span> <span class="string">arquivo.txt</span>
+
+<span class="comment"># Desfazer último commit (mantém mudanças)</span>
+<span class="command">git reset</span> <span class="flag">--soft HEAD~1</span>
+
+<span class="comment"># Desfazer último commit (descarta mudanças)</span>
+<span class="command">git reset</span> <span class="flag">--hard HEAD~1</span>
+
+<span class="comment"># Criar novo commit que reverte um commit anterior</span>
+<span class="command">git revert</span> <span class="string">HASH_DO_COMMIT</span>
+
+<span class="comment"># Guardar mudanças temporariamente</span>
+<span class="command">git stash</span>
+
+<span class="comment"># Ver stashes guardados</span>
+<span class="command">git stash list</span>
+
+<span class="comment"># Recuperar último stash</span>
+<span class="command">git stash pop</span>
+
+<span class="comment"># Aplicar stash sem remover</span>
+<span class="command">git stash apply</span></pre>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Cuidado com git reset --hard</h4>
+                    <p>Este comando <strong>destrói</strong> as mudanças permanentemente. Use com extrema cautela. Prefira <code>git revert</code> em projetos compartilhados.</p>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🔎 Investigando o Histórico</h3>
+                
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal — Logs avançados</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Log com gráfico de branches</span>
+<span class="command">git log</span> <span class="flag">--oneline --graph --all --decorate</span>
+
+<span class="comment"># Log de um arquivo específico</span>
+<span class="command">git log</span> <span class="flag">--oneline --</span> <span class="string">index.html</span>
+
+<span class="comment"># Ver conteúdo de um commit</span>
+<span class="command">git show</span> <span class="string">HASH_DO_COMMIT</span>
+
+<span class="comment"># Ver quem modificou cada linha de um arquivo</span>
+<span class="command">git blame</span> <span class="string">index.html</span>
+
+<span class="comment"># Buscar texto no histórico</span>
+<span class="command">git log</span> <span class="flag">-S</span> <span class="string">"palavra-chave"</span>
+
+<span class="comment"># Ver estatísticas de mudanças</span>
+<span class="command">git log</span> <span class="flag">--stat</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>️ Tags (Versões)</h3>
+                <p>Tags marcam pontos importantes no histórico (geralmente releases):</p>
+                
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-dots"><span></span><span></span><span></span></div>
+                        <span class="code-title">terminal — Tags</span>
+                        <button class="code-copy" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <div class="code-body">
+<pre><span class="comment"># Criar tag leve</span>
+<span class="command">git tag</span> <span class="string">v1.0.0</span>
+
+<span class="comment"># Criar tag anotada (com mensagem)</span>
+<span class="command">git tag</span> <span class="flag">-a</span> <span class="string">v1.0.0</span> <span class="flag">-m</span> <span class="string">"Primeira versão estável"</span>
+
+<span class="comment"># Listar tags</span>
+<span class="command">git tag</span>
+
+<span class="comment"># Enviar tags para o remoto</span>
+<span class="command">git push origin</span> <span class="flag">--tags</span>
+
+<span class="comment"># Deletar tag local</span>
+<span class="command">git tag</span> <span class="flag">-d</span> <span class="string">v1.0.0</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>🔀 Rebase vs Merge</h3>
+                
+                <table class="info-table">
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Merge</th>
+                            <th>Rebase</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>O que faz</td>
+                            <td>Cria commit de merge</td>
+                            <td>Reaplica commits em cima</td>
+                        </tr>
+                        <tr>
+                            <td>Histórico</td>
+                            <td>Preserva histórico real</td>
+                            <td>Histórico linear e limpo</td>
+                        </tr>
+                        <tr>
+                            <td>Segurança</td>
+                            <td>Mais seguro</td>
+                            <td>Risco de reescrever história</td>
+                        </tr>
+                        <tr>
+                            <td>Uso</td>
+                            <td>Branches compartilhadas</td>
+                            <td>Branches locais</td>
+                        </tr>
+                        <tr>
+                            <td>Comando</td>
+                            <td><code>git merge feature</code></td>
+                            <td><code>git rebase main</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="danger-box">
+                    <h4> Regra de Ouro do Rebase</h4>
+                    <p><strong>Nunca</strong> faça rebase em branches que já foram pushadas e outras pessoas estão usando. Rebase reescreve o histórico e pode causar caos em equipes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ERROS COMUNS -->
+    <section>
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">// Troubleshooting</span>
+                <h2 class="section-title">Erros <span class="highlight">Comuns</span></h2>
+                <p class="section-desc">
+                    Problemas frequentes e como resolver.
+                </p>
+            </div>
+
+            <div class="step-content fade-in">
+                <div class="error-card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid var(--danger); padding: 2rem; margin-bottom: 1.5rem;">
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--danger); margin-bottom: 0.5rem;">⚠️ "git push foi rejeitado!"</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>Causa:</strong> Alguém mudou o código no GitHub e você não puxou antes.</p>
+                    <div style="font-family: var(--font-mono); font-size: 14px; color: var(--success); background: rgba(0, 255, 136, 0.05); padding: 10px 15px; border-left: 3px solid var(--success);">✅ Solução: <code>git pull --rebase origin main</code> e depois <code>git push</code></div>
+                </div>
+
+                <div class="error-card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid var(--danger); padding: 2rem; margin-bottom: 1.5rem;">
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--danger); margin-bottom: 0.5rem;">⚠️ "Permission denied (publickey)"</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>Causa:</strong> Você está usando SSH mas não configurou a chave.</p>
+                    <div style="font-family: var(--font-mono); font-size: 14px; color: var(--success); background: rgba(0, 255, 136, 0.05); padding: 10px 15px; border-left: 3px solid var(--success);">✅ Solução: Configure chave SSH com <code>ssh-keygen</code> ou use HTTPS</div>
+                </div>
+
+                <div class="error-card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid var(--danger); padding: 2rem; margin-bottom: 1.5rem;">
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--danger); margin-bottom: 0.5rem;">️ "fatal: not a git repository"</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>Causa:</strong> Você está em uma pasta sem Git inicializado.</p>
+                    <div style="font-family: var(--font-mono); font-size: 14px; color: var(--success); background: rgba(0, 255, 136, 0.05); padding: 10px 15px; border-left: 3px solid var(--success);">✅ Solução: <code>cd sua-pasta && git init</code></div>
+                </div>
+
+                <div class="error-card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid var(--danger); padding: 2rem; margin-bottom: 1.5rem;">
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--danger); margin-bottom: 0.5rem;">⚠️ "Please tell me who you are"</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>Causa:</strong> Git não sabe seu nome/email.</p>
+                    <div style="font-family: var(--font-mono); font-size: 14px; color: var(--success); background: rgba(0, 255, 136, 0.05); padding: 10px 15px; border-left: 3px solid var(--success);">✅ Solução: <code>git config --global user.name "Nome"</code> e <code>git config --global user.email "email"</code></div>
+                </div>
+
+                <div class="error-card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid var(--danger); padding: 2rem; margin-bottom: 1.5rem;">
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--danger); margin-bottom: 0.5rem;">⚠️ "Merge conflict"</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>Causa:</strong> Duas branches modificaram o mesmo trecho de código.</p>
+                    <div style="font-family: var(--font-mono); font-size: 14px; color: var(--success); background: rgba(0, 255, 136, 0.05); padding: 10px 15px; border-left: 3px solid var(--success);">✅ Solução: Abra o arquivo, escolha a versão correta, remova os marcadores &lt;&lt;&lt;&lt;&lt;&lt;&lt;, e faça <code>git add</code> + <code>git commit</code></div>
+                </div>
+
+                <div class="error-card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-left: 4px solid var(--danger); padding: 2rem; margin-bottom: 1.5rem;">
+                    <h4 style="font-family: var(--font-display); font-size: 1rem; color: var(--danger); margin-bottom: 0.5rem;">⚠️ "Vercel não atualiza o site"</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;"><strong>Causa:</strong> Você mudou o código mas não fez push para o GitHub.</p>
+                    <div style="font-family: var(--font-mono); font-size: 14px; color: var(--success); background: rgba(0, 255, 136, 0.05); padding: 10px 15px; border-left: 3px solid var(--success);">✅ Solução: <code>git add . && git commit -m "update" && git push</code></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOAS PRÁTICAS -->
+    <section class="step-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">// Boas Práticas</span>
+                <h2 class="section-title">Padrões <span class="highlight">Profissionais</span></h2>
+                <p class="section-desc">
+                    O que separa iniciantes de profissionais.
+                </p>
+            </div>
+
+            <div class="step-content fade-in">
+                <h3>✅ Checklist de Boas Práticas</h3>
+                
+                <h4>Commits</h4>
+                <ul>
+                    <li>Faça commits pequenos e frequentes</li>
+                    <li>Use Conventional Commits (feat, fix, style, chore...)</li>
+                    <li>Escreva mensagens no imperativo ("adiciona" não "adicionado")</li>
+                    <li>Cada commit deve representar uma mudança lógica completa</li>
+                    <li>Nunca commite código quebrado</li>
+                </ul>
+
+                <h4>Branches</h4>
+                <ul>
+                    <li>Use nomes descritivos: <code>feature/login-social</code>, <code>fix/botao-submit</code></li>
+                    <li>Mantenha branches curtas (máximo 2-3 dias)</li>
+                    <li>Deletar branches após merge</li>
+                    <li>Nunca trabalhe direto na main em equipe</li>
+                </ul>
+
+                <h4>.gitignore</h4>
+                <ul>
+                    <li>Sempre versionar o .gitignore</li>
+                    <li>Ignorar node_modules, dist, build, .env</li>
+                    <li>Ignorar arquivos de IDE (.vscode, .idea)</li>
+                    <li>Ignorar arquivos temporários e logs</li>
+                </ul>
+
+                <h4>README</h4>
+                <ul>
+                    <li>Todo projeto deve ter README.md</li>
+                    <li>Incluir: descrição, instalação, uso, tecnologias, licença</li>
+                    <li>Mantenha atualizado</li>
+                    <li>Use badges (build status, coverage, version)</li>
+                </ul>
+
+                <h4>Segurança</h4>
+                <ul>
+                    <li>Nunca commite senhas, tokens ou chaves API</li>
+                    <li>Use variáveis de ambiente (.env)</li>
+                    <li>Ative 2FA no GitHub</li>
+                    <li>Use SSH ao invés de HTTPS</li>
+                    <li>Revise PRs antes de mergear</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXERCÍCIOS -->
+    <section id="exercicios">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">// Prática</span>
+                <h2 class="section-title">Exercícios <span class="highlight">Práticos</span></h2>
+                <p class="section-desc">
+                    Teste seus conhecimentos com desafios progressivos.
+                </p>
+            </div>
+
+            <div class="exercise-grid">
+                <div class="exercise-card fade-in">
+                    <span class="level easy">FÁCIL</span>
+                    <h4>🎯 Exercício 1: Primeiro Repositório</h4>
+                    <p>Crie uma pasta, inicialize o Git, crie um arquivo <code>ola.txt</code> com seu nome, faça o primeiro commit e visualize o histórico.</p>
+                </div>
+
+                <div class="exercise-card fade-in">
+                    <span class="level easy">FÁCIL</span>
+                    <h4> Exercício 2: .gitignore</h4>
+                    <p>Crie um .gitignore que ignore arquivos .log, .tmp e a pasta node_modules. Verifique com <code>git status</code> que eles não aparecem mais.</p>
+                </div>
+
+                <div class="exercise-card fade-in">
+                    <span class="level medium">MÉDIO</span>
+                    <h4>🎯 Exercício 3: Branches</h4>
+                    <p>Crie uma branch <code>feature-contato</code>, adicione uma seção de contato no HTML, commite, volte para main e faça merge.</p>
+                </div>
+
+                <div class="exercise-card fade-in">
+                    <span class="level medium">MÉDIO</span>
+                    <h4>🎯 Exercício 4: Conventional Commits</h4>
+                    <p>Faça 5 commits seguindo o padrão: um feat, um fix, um style, um chore e um docs. Visualize com <code>git log --oneline</code>.</p>
+                </div>
+
+                <div class="exercise-card fade-in">
+                    <span class="level medium">MÉDIO</span>
+                    <h4>🎯 Exercício 5: GitHub</h4>
+                    <p>Crie um repositório no GitHub, conecte com remote, faça push, adicione um README e visualize no navegador.</p>
+                </div>
+
+                <div class="exercise-card fade-in">
+                    <span class="level hard">DIFÍCIL</span>
+                    <h4>🎯 Exercício 6: Conflito de Merge</h4>
+                    <p>Crie duas branches que modificam a mesma linha do arquivo. Tente fazer merge e resolva o conflito manualmente.</p>
+                </div>
+
+                <div class="exercise-card fade-in">
+                    <span class="level hard">DIFÍCIL</span>
+                    <h4>🎯 Exercício 7: Deploy Completo</h4>
+                    <p>Suba o projeto Órbita no GitHub, conecte com Vercel, faça deploy e teste o CI/CD com 3 pushes diferentes.</p>
+                </div>
+
+                <div class="exercise-card fade-in">
+                    <span class="level hard">DIFÍCIL</span>
+                    <h4> Exercício 8: Contribuição Open Source</h4>
+                    <p>Faça fork de um projeto no GitHub, clone, crie uma branch, faça uma melhoria, push e abra um Pull Request.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section class="step-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">// Continue Aprendendo</span>
+                <h2 class="section-title">Recursos <span class="highlight">Adicionais</span></h2>
+                <p class="section-desc">
+                    Material complementar para se aprofundar.
+                </p>
+            </div>
+
+            <div class="resource-list">
+                <div class="resource-item fade-in">
+                    <h5>📚 Documentação Oficial</h5>
+                    <p><a href="https://git-scm.com/doc" target="_blank">Git Documentation</a> — Referência completa</p>
+                </div>
+                <div class="resource-item fade-in">
+                    <h5>🎮 Aprenda Jogando</h5>
+                    <p><a href="https://learngitbranching.js.org" target="_blank">Learn Git Branching</a> — Visual e interativo</p>
+                </div>
+                <div class="resource-item fade-in">
+                    <h5>📖 Livro Gratuito</h5>
+                    <p><a href="https://git-scm.com/book/pt-br/v2" target="_blank">Pro Git Book</a> — Completo e em português</p>
+                </div>
+                <div class="resource-item fade-in">
+                    <h5>🎯 Cheatsheet</h5>
+                    <p><a href="https://education.github.com/git-cheat-sheet-education.pdf" target="_blank">GitHub Cheatsheet</a> — PDF oficial</p>
+                </div>
+                <div class="resource-item fade-in">
+                    <h5>🎬 Vídeo Aulas</h5>
+                    <p><a href="https://www.youtube.com/results?search_query=git+completo" target="_blank">YouTube</a> — Busque "Git completo"</p>
+                </div>
+                <div class="resource-item fade-in">
+                    <h5>🛠️ Ferramentas</h5>
+                    <p><a href="https://www.gitkraken.com" target="_blank">GitKraken</a> — GUI visual para Git</p>
+                </div>
+                <div class="resource-item fade-in">
+                    <h5>📝 Conventional Commits</h5>
+                    <p><a href="https://www.conventionalcommits.org" target="_blank">Spec Oficial</a> — Padrão de mensagens</p>
+                </div>
+                <div class="resource-item fade-in">
+                    <h5>🚀 Vercel Docs</h5>
+                    <p><a href="https://vercel.com/docs" target="_blank">Vercel Documentation</a> — Deploy e CI/CD</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESUMO FINAL -->
+    <section>
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">// Resumo</span>
+                <h2 class="section-title">Seu Fluxo <span class="highlight">Diário</span></h2>
+                <p class="section-desc">
+                    Este é o ciclo que você vai repetir todos os dias como desenvolvedor.
+                </p>
+            </div>
+
+            <div class="cheatsheet fade-in" style="background: var(--bg-card); border: 1px solid var(--cyan-primary); padding: 3rem; position: relative; box-shadow: 0 0 40px var(--cyan-dim);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 1rem;">
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <span style="font-family: var(--font-body); font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">1. Sincronizar</span>
+                        <div style="font-family: var(--font-mono); font-size: 16px; color: var(--cyan-primary); background: var(--bg-tertiary); padding: 10px 15px; border-left: 3px solid var(--cyan-primary);">git pull</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Puxe mudanças da nuvem</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <span style="font-family: var(--font-body); font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">2. Branch</span>
+                        <div style="font-family: var(--font-mono); font-size: 16px; color: var(--cyan-primary); background: var(--bg-tertiary); padding: 10px 15px; border-left: 3px solid var(--cyan-primary);">git checkout -b feature/*</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Crie uma branch</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <span style="font-family: var(--font-body); font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">3. Codar</span>
+                        <div style="font-family: var(--font-mono); font-size: 16px; color: var(--cyan-primary); background: var(--bg-tertiary); padding: 10px 15px; border-left: 3px solid var(--cyan-primary);">/* seu código */</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Edite no seu editor</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <span style="font-family: var(--font-body); font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">4. Commit</span>
+                        <div style="font-family: var(--font-mono); font-size: 16px; color: var(--cyan-primary); background: var(--bg-tertiary); padding: 10px 15px; border-left: 3px solid var(--cyan-primary);">git add . && git commit -m "feat: ..."</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Commits atômicos</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <span style="font-family: var(--font-body); font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">5. Push</span>
+                        <div style="font-family: var(--font-mono); font-size: 16px; color: var(--cyan-primary); background: var(--bg-tertiary); padding: 10px 15px; border-left: 3px solid var(--cyan-primary);">git push origin feature/*</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Envie para o GitHub</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <span style="font-family: var(--font-body); font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">6. Pull Request</span>
+                        <div style="font-family: var(--font-mono); font-size: 16px; color: var(--cyan-primary); background: var(--bg-tertiary); padding: 10px 15px; border-left: 3px solid var(--cyan-primary);">GitHub → New PR</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Solicite code review</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <span style="font-family: var(--font-body); font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">7. Merge</span>
+                        <div style="font-family: var(--font-mono); font-size: 16px; color: var(--cyan-primary); background: var(--bg-tertiary); padding: 10px 15px; border-left: 3px solid var(--cyan-primary);">Merge na main</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Após aprovação</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <span style="font-family: var(--font-body); font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">8. Deploy</span>
+                        <div style="font-family: var(--font-mono); font-size: 16px; color: var(--cyan-primary); background: var(--bg-tertiary); padding: 10px 15px; border-left: 3px solid var(--cyan-primary);">Vercel auto-deploy</div>
+                        <span style="font-size: 14px; color: var(--text-secondary);">Site atualiza em ~10s 🚀</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">
+            <div class="logo-icon">C</div>
+            <span class="logo-text">Cyber Academy · Est. 2022</span>
+        </div>
+        <p>Git Completo — Do Ambiente ao Deploy Profissional</p>
+        <div class="footer-links">
+            <a href="https://git-scm.com" target="_blank">Git Docs</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="https://vercel.com" target="_blank">Vercel</a>
+            <a href="https://nodejs.org" target="_blank">Node.js</a>
+            <a href="#ambiente">Voltar ao Início</a>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        function copyCode(btn) {
+            const codeBlock = btn.closest('.code-section').querySelector('pre');
+            const text = codeBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = 'Copiado!';
+                btn.style.color = 'var(--success)';
+                btn.style.borderColor = 'var(--success)';
+                setTimeout(() => {
+                    btn.textContent = 'Copiar';
+                    btn.style.color = '';
+                    btn.style.borderColor = '';
+                }, 2000);
+            });
+        }
+
+        function showOS(event, id) {
+            const parent = event.target.closest('.step-content');
+            parent.querySelectorAll('.os-content').forEach(c => c.classList.remove('active'));
+            parent.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
